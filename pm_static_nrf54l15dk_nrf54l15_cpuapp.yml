@@ -1,0 +1,4 @@
+custom_storage_partition:
+  address: 0x122000
+  region: flash_primary
+  size: 0x5B000
