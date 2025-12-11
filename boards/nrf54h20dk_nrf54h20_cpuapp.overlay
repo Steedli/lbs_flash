@@ -1,0 +1,55 @@
+&timer130 {
+	status = "okay";
+};
+
+
+/delete-node/ &cpuapp_rx_partitions;
+/delete-node/ &cpuapp_rw_partitions;
+/delete-node/ &cpuflpr_vpr;
+/delete-node/ &cpuapp_cpuflpr_ipc;
+&mram1x {
+	cpuapp_rx_partitions: cpuapp-rx-partitions {
+		compatible = "nordic,owned-partitions", "fixed-partitions";
+		status = "okay";
+		perm-read;
+		perm-execute;
+		perm-secure;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		cpuapp_slot0_partition: partition@106000 {
+			reg = <0x106000 DT_SIZE_K(296)>;
+		};
+
+		cpuppr_code_partition: partition@150000 {
+			reg = <0x150000 DT_SIZE_K(64)>;
+		};
+	};
+	cpuapp_rw_partitions: cpuapp-rw-partitions {
+		compatible = "nordic,owned-partitions", "fixed-partitions";
+		status = "okay";
+		perm-read;
+		perm-write;
+		perm-secure;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		dfu_partition: partition@150000 {
+			reg = < 0x150000 DT_SIZE_K(572) >;
+		};
+		storage_partition: partition@1df000 {
+			reg = < 0x1df000 DT_SIZE_K(12) >;
+		};	
+		ido_storage_partition: partition@1e2000 {
+			reg = < 0x1e2000 DT_SIZE_K(12) >;
+		};
+	
+	};	
+};
+
+
+
+
+
+
+
